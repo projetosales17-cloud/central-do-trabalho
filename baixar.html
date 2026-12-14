@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixe o Central do Trabalho</title>
+<meta name="description" content="Prestadores de serviço, vagas de emprego e clientes da sua região em um só app. Para quem trabalha por conta própria, o primeiro mês é grátis.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Central do Trabalho: Serviços">
+<meta property="og:description" content="Prestadores de serviço, vagas de emprego e clientes da sua região em um só app. Para quem trabalha por conta própria, o primeiro mês é grátis.">
+<meta property="og:image" content="https://centraldotrabalho.app.br/img/compartilhar.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#123A6B">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2933;background:#EEF4FA;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.cx{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:32px 24px;text-align:center;box-shadow:0 6px 24px rgba(18,58,107,.12)}
+.cx img.ic{width:96px;height:96px;border-radius:22px}
+h1{font-size:26px;line-height:1.25;color:#123A6B;margin:16px 0 8px}
+p{margin:8px 0;color:#5b6875}
+ul{text-align:left;margin:18px 0;padding-left:22px}
+li{margin:6px 0}
+.bt{display:inline-block;margin-top:14px}
+.bt img{width:220px}
+.dest{background:#EAF7EF;border-radius:12px;padding:12px;margin-top:16px;color:#1f2933}
+a.vol{display:block;margin-top:18px;font-size:16px;color:#1E4B72}
+</style>
+</head>
+<body>
+<main class="cx">
+<img class="ic" src="img/icone.png" alt="Ícone do Central do Trabalho">
+<h1>Central do Trabalho: Serviços</h1>
+<p>Prestadores de serviço, vagas de emprego e clientes da sua região em um só app.</p>
+<ul>
+<li>Encontre eletricista, diarista, pedreiro e muito mais perto de você.</li>
+<li>Converse direto com a pessoa pelo chat, sem intermediário.</li>
+<li>Procure vagas e bicos de graça.</li>
+</ul>
+<div class="dest" id="dest">Trabalha por conta própria? Cadastre seu serviço: o primeiro mês é grátis.</div>
+<a class="bt" id="baixar" href="https://play.google.com/store/apps/details?id=br.com.centraldotrabalho.app"><img src="img/google-play.png" alt="Disponível no Google Play"></a>
+<a class="vol" href="index.html">Conhecer o site</a>
+</main>
+<script>
+// Leva o canal (c) e quem indicou (r) para a Play Store. O app lê isso na
+// primeira abertura e conta a conta criada para o canal e para quem indicou.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var c = (q.get("c") || "direto").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "direto";
+  var r = (q.get("r") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 12);
+  var ref = "utm_source=" + c + "&utm_medium=link" + (r ? "&ref=" + r : "");
+  document.getElementById("baixar").href =
+    "https://play.google.com/store/apps/details?id=br.com.centraldotrabalho.app&referrer=" + encodeURIComponent(ref);
+  if (r) {
+    document.getElementById("dest").textContent =
+      "Um profissional que já está no app indicou você. Cadastre seu serviço: o primeiro mês é grátis.";
+  }
+})();
+</script>
+</body>
+</html>
